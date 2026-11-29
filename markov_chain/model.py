@@ -1,9 +1,13 @@
-from .metadata import Context
 import random
 
 
 class MarkovChain():
     def __init__(self, k, seed):
+        if not isinstance(k, int):
+            raise TypeError()
+        elif not k > 0:
+            raise ValueError(k)
+
         self.contexts: dict[str, Context] = {}
         self.k = k
         self.random_seed = seed
@@ -38,6 +42,9 @@ class MarkovChain():
             context_data.update_probabilities()
 
     def generate_name(self):
+        if not self.contexts:
+            raise RuntimeError()
+
         text = self.start_marker
 
         context = text
@@ -97,3 +104,33 @@ class MarkovChain():
     def _strip_mark(self, text: str):
         # Remove beginning and ending marks of text
         return text.removeprefix(self.start_marker).removesuffix(self.end_marker)
+
+
+class Context():
+    def __init__(self):
+        self.occurence: int = 0
+        self.next_letters: dict[str, Letter] = {}
+
+    def add_next_letter(self, next_letter):
+        self.occurence += 1
+
+        if next_letter not in self.next_letters:
+            self.next_letters[next_letter] = Letter()
+
+        self.next_letters[next_letter].increment_occurence()
+
+    def update_probabilities(self):
+        for letter_data in self.next_letters.values():
+            letter_data.update_probability(self.occurence)
+
+
+class Letter():
+    def __init__(self):
+        self.occurence: int = 0
+        self.probability: float = 0
+
+    def increment_occurence(self):
+        self.occurence += 1
+
+    def update_probability(self, context_occurence: int):
+        self.probability = self.occurence / context_occurence
