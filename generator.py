@@ -1,12 +1,14 @@
 import csv
 import unicodedata
+from pathlib import Path
+
 from markov_chain import MarkovChain
 
 # Project Configuration
 FILIPINO_GIVEN_NAMES_FILE_PATH = './data/filipino_given_names.csv'
 
 
-def configure_project():
+def configure_run():
     k = input("Context length (2): ")
     k = int(k) if k.strip() else 2
 
@@ -14,9 +16,12 @@ def configure_project():
     random_seed = int(random_seed) if random_seed.strip() else 42
 
     generate_count = input("No. names to generate (1): ")
-    generate_count = int(generate_count) if generate_count else 1
+    generate_count = int(generate_count) if generate_count.strip() else 1
 
-    return k, random_seed, generate_count
+    output_path = input("Output Path (/results/): ")
+    output_path = Path(output_path) if output_path.strip() else None
+
+    return k, random_seed, generate_count, output_path
 
 
 def read_filipino_names():
@@ -41,8 +46,8 @@ def deaccent(text) -> str:
 
 
 def main():
-    # Configure project
-    k, random_seed, generate_count = configure_project()
+    # Configure result
+    k, random_seed, generate_count, output_path = configure_run()
 
     # Initialize Markov Chain
     markov_chain = MarkovChain(k, random_seed)
