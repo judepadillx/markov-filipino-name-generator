@@ -13,7 +13,7 @@ OUTPUT_FOLDER_PATH = Path("./results")
 
 def configure_run():
     k = inputInt("Context length: ", default=2, min=1)
-    n = inputInt("No. names to generate: ", default=1, min=1)
+    n = inputInt("No. of names to generate: ", default=1, min=1)
     seed = inputInt("Random seed (None): ", default=42, blank=True)
 
     return k, n, seed
@@ -44,9 +44,9 @@ def save_result(generated_names, k, seed, n):
 
     with open(file=output_filepath, mode="w", encoding="utf-8") as file:
         file.write(f"SETTINGS\n")
-        file.write(f"Random Seed = {seed}\n")
-        file.write(f"k = {k}\n")
-        file.write(f"No. of Generated Names = {n}\n\n")
+        file.write(f"Context Length = {k}\n")
+        file.write(f"No. of Generated Names = {n}\n")
+        file.write(f"Random Seed = {seed if seed else "None"}\n\n")
 
         file.write(f"GENERATED NAMES\n")
         file.writelines(f"{name}\n" for name in generated_names)
