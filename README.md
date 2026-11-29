@@ -2,7 +2,7 @@
 
 A Python program that learns letter patterns from a list of Filipino first names and generates new names that sound plausible but are not simply copies of the list. It is modeled on a [video](https://www.youtube.com/watch?v=uQRJZkmm6XQ) that uses Markov chains for procedural name generation. This project adapts the idea to Filipino first names.
 
-## Project Statement
+## Problem Statement
 
 How can we generate new, believable Filipino first names without 
 
@@ -19,23 +19,23 @@ The method must learn statistical patterns from real names and must not require 
 
 ## Set Up
 
-## Create and Activate a Virtual Environment
+### Create and Activate a Virtual Environment
 
 This keeps the project's packages separate from your system Python, so installing here can't break anything else.
 
-### 1. Create Environement
+**1. Create Environement**
 
 ```bash
 py -m venv .venv
 ```
 
-### 2. Activate Environment
+**2. Activate Environment**
 
 ```bash
 .venv\Scripts\activate
 ```
 
-### 3. Validate Set up
+**3. Validate Set up**
 
 ```bash
 python -m pip --version
