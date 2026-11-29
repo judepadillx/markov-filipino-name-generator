@@ -81,13 +81,13 @@ def main():
     markov_chain = MarkovChain(k, random_seed)
 
     # Load the list of Filipino names
-    names = load_filipino_names()
+    filipino_names = load_filipino_names()
 
     # Clean the list of Filipino Names
-    names = clean_filipino_names(names)
+    filipino_names = clean_filipino_names(filipino_names)
 
     # Train Markov Chain
-    markov_chain.train(names)
+    markov_chain.train(filipino_names)
 
     for _ in range(generate_count):
         print(markov_chain.generate())
