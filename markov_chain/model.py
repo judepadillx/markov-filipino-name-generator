@@ -68,8 +68,8 @@ class MarkovChain():
 
         return self._strip_mark(text)
 
-    def generate_names(self, generate_count):
-        return [self.generate_name() for _ in range(generate_count)]
+    def generate_names(self, n):
+        return [self.generate_name() for _ in range(n)]
 
     def _build_cumulative_distribution(self, context):
         """Using inverse transform sampling, this builds a cumulative distribution for all possible next letter given a context"""
