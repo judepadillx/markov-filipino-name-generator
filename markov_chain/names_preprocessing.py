@@ -1,3 +1,10 @@
+"""Preprocess `.csv` file containing Filipino names.
+
+Typical usage example:
+```
+    preprocess("./data/filipino_given_names.csv")
+```
+"""
 import csv
 import unicodedata
 

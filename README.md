@@ -17,3 +17,8 @@ This ensures all third-party extension exists in your system.
 ```bash
 python -m pip install -r requirements.txt
 ```
+# Test
+Run this command to validate test cases.
+```bash
+python -m unittest discover -s tests -v
+```
