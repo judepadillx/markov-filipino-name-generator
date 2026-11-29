@@ -2,6 +2,8 @@ import csv
 import unicodedata
 from pathlib import Path
 
+from pyinputplus import inputInt, inputYesNo
+
 from markov_chain import MarkovChain
 
 # Project Configuration
@@ -10,14 +12,9 @@ OUTPUT_FOLDER_PATH = Path("./results")
 
 
 def configure_run():
-    k = input("Context length (2): ")
-    k = int(k) if k.strip() else 2
-
-    seed = input("Random seed (42): ")
-    seed = int(seed) if seed.strip() else 42
-
-    n = input("No. names to generate (1): ")
-    n = int(n) if n.strip() else 1
+    k = inputInt("Context length: ", default=2, min=1)
+    seed = inputInt("Random seed (None): ", default=42, blank=True)
+    n = inputInt("No. names to generate: ", default=1, min=1)
 
     return k, seed, n
 
@@ -89,9 +86,9 @@ def configure_output_filepath(filename):
 
     if output_filepath.exists():
         print(f"\n'{output_filepath}' already exists.")
-        response = input("Would you like to overwrite it? [Y/n] ")
+        should_overwrite = inputYesNo("Would you like to overwrite it? [y/n] ")
 
-        if response != "n":
+        if should_overwrite:
             return output_filepath
 
         new_filename = input("New filename: ")

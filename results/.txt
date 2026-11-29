@@ -1,7 +1,0 @@
-SETTINGS
-Random Seed = 42
-k = 2
-No. of Generated Names = 1
-
-GENERATED NAMES
-maididelin
