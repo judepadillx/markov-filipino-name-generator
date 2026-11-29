@@ -13,10 +13,10 @@ OUTPUT_FOLDER_PATH = Path("./results")
 
 def configure_run():
     k = inputInt("Context length: ", default=2, min=1)
-    seed = inputInt("Random seed (None): ", default=42, blank=True)
     n = inputInt("No. names to generate: ", default=1, min=1)
+    seed = inputInt("Random seed (None): ", default=42, blank=True)
 
-    return k, seed, n
+    return k, n, seed
 
 
 def configure_output_filepath(filename):
@@ -58,7 +58,7 @@ def save_result(generated_names, k, seed, n):
 
 def main():
     # Configure run
-    k, seed, n = configure_run()
+    k, n, seed = configure_run()
 
     # Load the list of Filipino names
     filipino_names = preprocess(FILIPINO_GIVEN_NAMES_FILE_PATH)
