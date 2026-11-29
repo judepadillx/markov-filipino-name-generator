@@ -56,10 +56,15 @@ def deaccent_except_enye(text: str) -> str:
 
 
 def clean_filipino_names(names):
-    """Deaccents and lowercases names"""
+    """Strips off whitespaces, deaccents and lowercases names"""
     cleaned_names = []
 
     for name in names:
+        name = name.strip()
+
+        if not name:
+            continue
+
         name = name.lower()
         name = deaccent_except_enye(name)
 
