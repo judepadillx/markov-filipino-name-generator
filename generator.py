@@ -24,7 +24,7 @@ def configure_run():
     return k, random_seed, generate_count, output_path
 
 
-def read_filipino_names():
+def load_filipino_names():
     names = []
 
     with open(file=FILIPINO_GIVEN_NAMES_FILE_PATH, mode='r', encoding='utf-8-sig') as file:
@@ -53,7 +53,7 @@ def main():
     markov_chain = MarkovChain(k, random_seed)
 
     # Get the list of Filipino names
-    names = read_filipino_names()
+    names = load_filipino_names()
 
     # Lowercase Filipino Names
     names = [name.lower() for name in names]
