@@ -5,33 +5,31 @@ from pathlib import Path
 from markov_chain import MarkovChain
 
 # Project Configuration
-FILIPINO_GIVEN_NAMES_FILE_PATH = './data/filipino_given_names.csv'
+FILIPINO_GIVEN_NAMES_FILE_PATH = "./data/filipino_given_names.csv"
+OUTPUT_FOLDER_PATH = Path("./results")
 
 
 def configure_run():
     k = input("Context length (2): ")
     k = int(k) if k.strip() else 2
 
-    random_seed = input("Random seed (42): ")
-    random_seed = int(random_seed) if random_seed.strip() else 42
+    seed = input("Random seed (42): ")
+    seed = int(seed) if seed.strip() else 42
 
-    generate_count = input("No. names to generate (1): ")
-    generate_count = int(generate_count) if generate_count.strip() else 1
+    n = input("No. names to generate (1): ")
+    n = int(n) if n.strip() else 1
 
-    output_path = input("Output Path (/results/): ")
-    output_path = Path(output_path) if output_path.strip() else None
-
-    return k, random_seed, generate_count, output_path
+    return k, seed, n
 
 
 def load_filipino_names():
     names = []
 
-    with open(file=FILIPINO_GIVEN_NAMES_FILE_PATH, mode='r', encoding='utf-8-sig') as file:
+    with open(file=FILIPINO_GIVEN_NAMES_FILE_PATH, mode="r", encoding="utf-8-sig") as file:
         reader = csv.DictReader(file)
 
         for row in reader:
-            name = row['Name']
+            name = row["Name"]
             names.append(name)
 
     return names
@@ -43,15 +41,15 @@ def deaccent_except_enye(text: str) -> str:
 
     result = []
     for i, char in enumerate(nfd_text):
-        # Check if the character is a combining accent mark (category 'Mn')
+        # Check if the character is a combining accent mark (category "Mn")
         if unicodedata.category(char) == "Mn":
-            # Keep the combining tilde (\u0303) ONLY if it follows 'n' or 'N'
+            # Keep the combining tilde (\u0303) ONLY if it follows "n" or "N"
             if char == "\u0303" and i > 0 and nfd_text[i - 1] in ("n", "N"):
                 result.append(char)
         else:
             result.append(char)
 
-    # Recompose the characters back into standard forms (e.g., 'n' + '~' -> 'ñ')
+    # Recompose the characters back into standard forms (e.g., "n" + "~" -> "ñ")
     return unicodedata.normalize("NFC", "".join(result))
 
 
@@ -73,7 +71,7 @@ def clean_filipino_names(names):
     return cleaned_names
 
 
-def generate_names(markov_chain, generate_count):
+def generate_names(generate_count, markov_chain):
     generated_name = []
 
     for _ in range(generate_count):
@@ -83,12 +81,48 @@ def generate_names(markov_chain, generate_count):
     return generated_name
 
 
+def configure_output_filepath(filename):
+    if not OUTPUT_FOLDER_PATH.exists():
+        OUTPUT_FOLDER_PATH.mkdir()
+
+    output_filepath = OUTPUT_FOLDER_PATH / (filename + ".txt")
+
+    if output_filepath.exists():
+        print(f"\n'{output_filepath}' already exists.")
+        response = input("Would you like to overwrite it? [Y/n] ")
+
+        if response != "n":
+            return output_filepath
+
+        new_filename = input("New filename: ")
+        output_filepath = configure_output_filepath(new_filename)
+
+    return output_filepath
+
+
+def save_result(generated_names, k, seed, n):
+    output_filepath = configure_output_filepath(f"k{k}_seed{seed}_n{n}")
+
+    with open(file=output_filepath, mode="w", encoding="utf-8") as file:
+        file.write(f"SETTINGS\n")
+        file.write(f"Random Seed = {seed}\n")
+        file.write(f"k = {k}\n")
+        file.write(f"No. of Generated Names = {n}\n\n")
+
+        file.write(f"GENERATED NAMES\n")
+        file.writelines(f"{name}\n" for name in generated_names)
+
+        file.close()
+
+    print(f"\nResult was saved to '{output_filepath}'")
+
+
 def main():
     # Configure result
-    k, random_seed, generate_count, output_path = configure_run()
+    k, seed, n = configure_run()
 
     # Initialize Markov Chain
-    markov_chain = MarkovChain(k, random_seed)
+    markov_chain = MarkovChain(k, seed)
 
     # Load the list of Filipino names
     filipino_names = load_filipino_names()
@@ -100,7 +134,10 @@ def main():
     markov_chain.train(filipino_names)
 
     # Generate names
-    generated_names = generate_names(markov_chain)
+    generated_names = generate_names(n, markov_chain)
+
+    # Save results
+    save_result(generated_names, k, seed, n)
 
 
 if __name__ == "__main__":
