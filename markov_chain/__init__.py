@@ -3,11 +3,14 @@ import random
 
 
 class MarkovChain():
-    def __init__(self, k):
+    def __init__(self, k, random_seed):
         self.contexts: dict[str, Context] = {}
         self.k = k
+        self.random_seed = random_seed
         self.start_marker = '^' * k
         self.end_marker = '$'
+
+        random.seed(random_seed)
 
     def train(self, names):
         # For each name, count each occurences of next letters given the sequential occuring contexts

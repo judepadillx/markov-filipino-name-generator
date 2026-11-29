@@ -7,11 +7,16 @@ FILIPINO_GIVEN_NAMES_FILE_PATH = './data/filipino_given_names.csv'
 
 
 def configure_project():
-    k = int(input("Context length: "))
+    k = input("Context length (2): ")
+    k = int(k) if k.strip() else 2
+
+    random_seed = input("Random seed (42): ")
+    random_seed = int(random_seed) if random_seed.strip() else 42
+
     generate_count = input("No. names to generate (1): ")
     generate_count = int(generate_count) if generate_count else 1
 
-    return k, generate_count
+    return k, random_seed, generate_count
 
 
 def read_filipino_names():
@@ -37,10 +42,10 @@ def deaccent(text) -> str:
 
 def main():
     # Configure project
-    k, generate_count = configure_project()
+    k, random_seed, generate_count = configure_project()
 
     # Initialize Markov Chain
-    markov_chain = MarkovChain(k)
+    markov_chain = MarkovChain(k, random_seed)
 
     # Get the list of Filipino names
     names = read_filipino_names()
