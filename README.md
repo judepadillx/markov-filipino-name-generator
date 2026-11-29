@@ -75,9 +75,12 @@ Random Seed = 42
 
 GENERATED NAMES
 maididelin
+```
 
 ## Testing
+
 Run this command to validate test cases.
+
 ```bash
 python -m unittest discover -s tests -v
 ```
