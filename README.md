@@ -65,6 +65,17 @@ You will be prompted for:
 
 Results are saved in `/generation_result`.
 
+### Sample Result
+
+```txt
+SETTINGS
+Context Length = 2
+No. of Generated Names = 1
+Random Seed = 42
+
+GENERATED NAMES
+maididelin
+
 ## Testing
 Run this command to validate test cases.
 ```bash
