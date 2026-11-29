@@ -8,7 +8,7 @@ from markov_chain import MarkovChain, preprocess
 
 # Project Configuration
 FILIPINO_GIVEN_NAMES_FILE_PATH = "./data/filipino_given_names.csv"
-OUTPUT_FOLDER_PATH = Path("./results")
+OUTPUT_FOLDER_PATH = Path("./results/generation")
 
 
 def configure_run():
