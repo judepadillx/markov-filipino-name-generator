@@ -1,4 +1,4 @@
-# Markov Filipino Generator
+# Markov Filipino Name Generator
 
 A Python program that learns letter patterns from a list of Filipino first names and generates new names that sound plausible but are not simply copies of the list. It is modeled on a [video](https://www.youtube.com/watch?v=uQRJZkmm6XQ) that uses Markov chains for procedural name generation. This project adapts the idea to Filipino first names.
 
@@ -75,9 +75,12 @@ Random Seed = 42
 
 GENERATED NAMES
 maididelin
+```
 
 ## Testing
+
 Run this command to validate test cases.
+
 ```bash
 python -m unittest discover -s tests -v
 ```
