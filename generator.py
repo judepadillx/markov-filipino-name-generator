@@ -73,6 +73,16 @@ def clean_filipino_names(names):
     return cleaned_names
 
 
+def generate_names(markov_chain, generate_count):
+    generated_name = []
+
+    for _ in range(generate_count):
+        name = markov_chain.generate()
+        generated_name.append(name)
+
+    return generated_name
+
+
 def main():
     # Configure result
     k, random_seed, generate_count, output_path = configure_run()
@@ -89,8 +99,8 @@ def main():
     # Train Markov Chain
     markov_chain.train(filipino_names)
 
-    for _ in range(generate_count):
-        print(markov_chain.generate())
+    # Generate names
+    generated_names = generate_names(markov_chain)
 
 
 if __name__ == "__main__":
