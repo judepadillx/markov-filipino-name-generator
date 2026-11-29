@@ -45,6 +45,19 @@ def deaccent(text) -> str:
     return ''.join(c for c in normalized if not unicodedata.combining(c))
 
 
+def clean_filipino_names(names):
+    """Deaccents and lowercases names"""
+    cleaned_names = []
+
+    for name in names:
+        name = name.lower()
+        name = deaccent(name)
+
+        cleaned_names.append(name)
+
+    return cleaned_names
+
+
 def main():
     # Configure result
     k, random_seed, generate_count, output_path = configure_run()
@@ -52,14 +65,11 @@ def main():
     # Initialize Markov Chain
     markov_chain = MarkovChain(k, random_seed)
 
-    # Get the list of Filipino names
+    # Load the list of Filipino names
     names = load_filipino_names()
 
-    # Lowercase Filipino Names
-    names = [name.lower() for name in names]
-
-    # Deaccent each string in names
-    names = [deaccent(name) for name in names]
+    # Clean the list of Filipino Names
+    names = clean_filipino_names(names)
 
     # Train Markov Chain
     markov_chain.train(names)
