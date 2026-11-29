@@ -1,6 +1,6 @@
 import unittest
 
-from markov_chain.preprocessing import clean_filipino_names
+from markov_chain.preprocessor import clean_filipino_names
 
 
 class TestCleanFilipinoName(unittest.TestCase):

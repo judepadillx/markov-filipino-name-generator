@@ -1,6 +1,6 @@
 """Character-level Markov chain for generating names."""
 
 from .model import MarkovChain
-from .preprocessing import preprocess
+from .preprocessor import preprocess
 
 __all__ = ["MarkovChain", "preprocess"]
