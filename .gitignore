@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Markov Chain Module
+markov_chain/__pycache__
+
+# Miscellaneous
+results
