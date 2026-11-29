@@ -1,4 +1,17 @@
-# Create and Activate a Virtual Environment
+# Markov Filipino Generator
+A Python program that learns letter patterns from a list of Filipino first names and generates new names that sound plausible but are not simply copies of the list. It is modeled on a [video](https://www.youtube.com/watch?v=uQRJZkmm6XQ) that uses Markov chains for procedural name generation. This project adapts the idea to Filipino first names.
+# Project Statement
+How can we generate new, believable Filipino first names without 
+- producing random letter strings, or; 
+- repeating names from an existing list? 
+
+The method must learn statistical patterns from real names and must not require hand-written phonetic rules.
+# Limitation
+- **Dearth of Data Corpus.** The list in `filipino_given_names.csv` contains only about a thousand name entries. 
+- **Data Scarcity.** There is a relatively small open-source databases for available Filipino names. The PSA only publishes top-10 lists openly, which is why a self-compiled list is needed.
+- **Source Homogeneity.** The list of names came from one source only.
+# Set Up
+## Create and Activate a Virtual Environment
 This keeps the project's packages separate from your system Python, so installing here can't break anything else.
 ## 1. Create
 ```bash
@@ -12,12 +25,12 @@ py -m venv .venv
 ```bash
 python -m pip --version
 ```
-# Install Dependencies
+## Install Dependencies
 This ensures all third-party extension exists in your system.
 ```bash
 python -m pip install -r requirements.txt
 ```
-# Test
+# Testing
 Run this command to validate test cases.
 ```bash
 python -m unittest discover -s tests -v
