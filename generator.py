@@ -37,12 +37,22 @@ def load_filipino_names():
     return names
 
 
-def deaccent(text) -> str:
-    # Decompose characters into base letter + combining mark
-    normalized = unicodedata.normalize('NFD', text)
+def deaccent_except_enye(text: str) -> str:
+    # Decompose characters into base characters and combining marks
+    nfd_text = unicodedata.normalize("NFD", text)
 
-    # Filter out non-spacing marks (diacritics)
-    return ''.join(c for c in normalized if not unicodedata.combining(c))
+    result = []
+    for i, char in enumerate(nfd_text):
+        # Check if the character is a combining accent mark (category 'Mn')
+        if unicodedata.category(char) == "Mn":
+            # Keep the combining tilde (\u0303) ONLY if it follows 'n' or 'N'
+            if char == "\u0303" and i > 0 and nfd_text[i - 1] in ("n", "N"):
+                result.append(char)
+        else:
+            result.append(char)
+
+    # Recompose the characters back into standard forms (e.g., 'n' + '~' -> 'ñ')
+    return unicodedata.normalize("NFC", "".join(result))
 
 
 def clean_filipino_names(names):
@@ -51,7 +61,7 @@ def clean_filipino_names(names):
 
     for name in names:
         name = name.lower()
-        name = deaccent(name)
+        name = deaccent_except_enye(name)
 
         cleaned_names.append(name)
 
