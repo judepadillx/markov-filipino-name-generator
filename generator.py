@@ -86,7 +86,8 @@ def configure_output_filepath(filename):
 
     if output_filepath.exists():
         print(f"\n'{output_filepath}' already exists.")
-        should_overwrite = inputYesNo("Would you like to overwrite it? [y/n] ")
+        should_overwrite = inputYesNo(
+            "Would you like to overwrite it? [y/n] ") == 'yes'
 
         if should_overwrite:
             return output_filepath
