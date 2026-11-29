@@ -51,10 +51,10 @@ python -m pip install -r requirements.txt
 
 ## Generating Names
 
-To generate a list of name, run `main.py`.
+To generate a list of name, run `generation_cli`.
 
 ```bash
-py main.py
+py generation_cli.py
 ```
 
 You will be prompted for:
