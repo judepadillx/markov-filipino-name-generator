@@ -1,6 +1,6 @@
 from markov_chain import MarkovChain
 from markov_chain.preprocessor import preprocess
-from markov_chain.analyzer import compute_copy_rate
+from markov_chain.analyzer import analyze_copy_rate
 
 # Analysis Configuration
 FILIPINO_NAMES_DATA_FILEPATH = "./data/filipino_given_names.csv"
@@ -55,7 +55,7 @@ def main():
 
         cumulative_copy_rate = 0
         for generated_names_entry in generated_names_column:
-            copy_rate = compute_copy_rate(
+            copy_rate = analyze_copy_rate(
                 generated_names_entry, filipino_names)
 
             cumulative_copy_rate += copy_rate

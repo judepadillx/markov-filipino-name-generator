@@ -1,4 +1,4 @@
-def compute_copy_rate(generated_names, filipino_names):
+def analyze_copy_rate(generated_names, filipino_names):
     copy_count = 0
 
     for name in generated_names:
