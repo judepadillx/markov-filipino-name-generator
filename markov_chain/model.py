@@ -17,7 +17,7 @@ class MarkovChain():
         random.seed(seed)
 
     def train(self, names):
-        # For each name, count each occurences of next letters given the sequential occuring contexts
+        # For each name, count each occurences of next symbols given the sequential occuring contexts
         for name in names:
             # Mark beginning and ending of name
             name = self._mark(name)
@@ -25,17 +25,17 @@ class MarkovChain():
             context = name[0:self.k]
 
             for t in range(self.k, len(name)):
-                next_letter = name[t]
+                next_symbol = name[t]
 
                 # Add context metadata if context has not been recorded yet
                 if context not in self.contexts:
                     self.contexts[context] = Context()
 
-                # Add next letter given the context
-                self.contexts[context].add_next_letter(next_letter)
+                # Add next symbol given the context
+                self.contexts[context].add_next_symbol(next_symbol)
 
                 # Update context for next iteration
-                context = context[1:] + next_letter
+                context = context[1:] + next_symbol
 
         # Calculate the probabilities
         for context_data in self.contexts.values():
@@ -56,11 +56,11 @@ class MarkovChain():
                 context)
 
             for entry in cumulative_distribution:
-                scope = entry['scope']
-                letter = entry['letter']
+                interval = entry['interval']
+                symbol = entry['symbol']
 
-                if scope['min'] <= sample and sample < scope['max']:
-                    text += letter
+                if interval['min'] <= sample and sample < interval['max']:
+                    text += symbol
                     break
 
             # Update context for the next iteration
@@ -72,22 +72,22 @@ class MarkovChain():
         return [self.generate_name() for _ in range(n)]
 
     def _build_cumulative_distribution(self, context):
-        """Using inverse transform sampling, this builds a cumulative distribution for all possible next letter given a context"""
+        """Using inverse transform sampling, this builds a cumulative distribution for all possible next symbol given a context"""
         cumulative_distribution: list[dict] = []
         min_range = 0
         max_range = 0
 
-        for letter, letter_data in self.contexts[context].next_letters.items():
+        for symbol, symbol_data in self.contexts[context].next_symbols.items():
             # Calculate max range by getting the current cumulative probability
-            max_range = min_range + letter_data.probability
+            max_range = min_range + symbol_data.probability
 
             # Construct the current cumulative distribution
             current = {
-                'scope': {
+                'interval': {
                     'min': min_range,
                     'max': max_range
                 },
-                'letter': letter
+                'symbol': symbol
             }
 
             cumulative_distribution.append(current)
@@ -109,22 +109,22 @@ class MarkovChain():
 class Context():
     def __init__(self):
         self.occurence: int = 0
-        self.next_letters: dict[str, Letter] = {}
+        self.next_symbols: dict[str, Symbol] = {}
 
-    def add_next_letter(self, next_letter):
+    def add_next_symbol(self, next_symbol):
         self.occurence += 1
 
-        if next_letter not in self.next_letters:
-            self.next_letters[next_letter] = Letter()
+        if next_symbol not in self.next_symbols:
+            self.next_symbols[next_symbol] = Symbol()
 
-        self.next_letters[next_letter].increment_occurence()
+        self.next_symbols[next_symbol].increment_occurence()
 
     def update_probabilities(self):
-        for letter_data in self.next_letters.values():
-            letter_data.update_probability(self.occurence)
+        for symbol_data in self.next_symbols.values():
+            symbol_data.update_probability(self.occurence)
 
 
-class Letter():
+class Symbol():
     def __init__(self):
         self.occurence: int = 0
         self.probability: float = 0
