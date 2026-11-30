@@ -63,7 +63,7 @@ You will be prompted for:
 - **No. of Names to Generate (n)**. The amount of names the model should draw.
 - **Random Seed.** A random seed to reproduce the environment run.
 
-Results are saved in `/results/generation`.
+Results are saved in `/results/generated_names`.
 
 ### Sample Result
 

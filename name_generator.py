@@ -4,11 +4,12 @@ from pathlib import Path
 
 from pyinputplus import inputInt, inputYesNo
 
-from markov_chain import MarkovChain, preprocess
+from markov_chain import MarkovChain
+from markov_chain.preprocessor import preprocess
 
 # Project Configuration
 FILIPINO_GIVEN_NAMES_FILE_PATH = "./data/filipino_given_names.csv"
-OUTPUT_FOLDER_PATH = Path("./results/generation")
+OUTPUT_FOLDER_PATH = Path("./results/generated_names")
 
 
 def configure_run():
